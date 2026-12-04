@@ -7,11 +7,11 @@ public class Duplicate {
     public boolean containsDuplicate(int[] nums) {
         Set<Integer> existed = new HashSet<>();
         for (int x : nums) {
-            if (!existed.contains(x)) {
-                return false;
+            if (!existed.add(x)) {
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
 }
